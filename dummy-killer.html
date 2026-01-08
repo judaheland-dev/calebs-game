@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dummy Killer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Dummy Killer</h1>
+        <p class="instructions">Kill the dummy! Earn money, buy weapons, and get stronger.</p>
+        <div class="game-area">
+            <canvas id="dummyCanvas" width="300" height="400" style="background:#f0f0f0;display:block;margin:0 auto 20px auto;border-radius:10px;"></canvas>
+            <div class="controls">
+                <button id="stabBtn">Stab Dummy</button>
+                <button id="shootBtn">Shoot Dummy</button>
+                <button id="convertMoneyBtn">Convert $100 → 1 Bronze Frisbee</button>
+                <button id="convertSilverBtn">Convert 1 Silver → 5 Bronze</button>
+                <button id="convertGoldBtn">Convert 1 Gold → 5 Silver</button>
+                <button id="convertRainbowBtn">Convert 1 Rainbow → 5 Gold</button>
+            </div>
+            <div class="stats                 <div>Dummy HP: <span id="dummyHp">100</span></div> 
+                <div>Money: $<span id="money">0</span></div>
+            </div>
+            <div class="inventory">
+                <h3>Your Weapons</h3>
+                <ul id="inventoryList"></ul>
+            </div>
+        </div>
+        <div class="shop">
+            <h3>Weapon Shop</h3>
+            <ul id="shopList"></ul>
+        </div>
+        <div style="margin-top:30px;text-align:center;">
+            <a href="index.html" class="roll-button">Back to Zeke Frisbee Catcher</a>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

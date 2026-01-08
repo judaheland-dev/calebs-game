@@ -1,0 +1,563 @@
+        <div class="converter" style="margin:30px 0;text-align:center;">
+            <h3>Frisbee Converter</h3>
+            <button id="convertSilverBtn">Convert 1 Silver → 5 Bronze</button>
+            <button id="convertGoldBtn">Convert 1 Gold → 5 Silver</button>
+            <button id="convertRainbowBtn">Convert 1 Rainbow → 5 Gold</button>
+        </div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zeke Frisbee Catcher</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🥏 Zeke Frisbee Catcher 🥏</h1>
+        <p class="instructions">Roll the D20 and see what you catch!</p>
+        
+        <div style="text-align:center;margin-bottom:20px;">
+            <a href="dummy-killer.html" class="roll-button" style="font-size:1.1em;padding:10px 24px;">Enter the Kill the Dummy Zone</a>
+        </div>
+        <div class="level-display">
+            <div class="level-info">
+                <span class="level-label">Level:</span>
+                <span id="currentLevel" class="level-value">1</span>
+            </div>
+            <div class="xp-bar-container">
+                <div class="xp-bar" id="xpBar"></div>
+            </div>
+            <div class="xp-text" id="xpText">0 / 50 XP</div>
+        </div>
+        
+        <div class="game-area">
+            <div class="rolls-remaining" id="rollsRemaining">
+                Rolls Remaining Today: <span id="rollsCount">20/20</span>
+            </div>
+            
+            <div class="dice-container">
+                <div class="dice" id="dice">?</div>
+            </div>
+            
+            <div class="roll-buttons">
+                <button id="rollButton" class="roll-button">Roll D20</button>
+                <button id="rollD100Button" class="roll-button" disabled>Roll D100</button>
+            </div>
+            
+            <div id="result" class="result hidden"></div>
+        </div>
+        
+        <div class="legend">
+            <h3>Prize Guide:</h3>
+            <ul>
+                <li><span class="rainbow-text">Rainbow Frisbee</span> - Roll 20</li>
+                <li><span class="gold-text">Gold</span> - Roll 19</li>
+                <li><span class="silver-text">Silver</span> - Roll 10-18</li>
+                <li><span class="bronze-text">Bronze</span> - Roll 1-9</li>
+            </ul>
+        </div>
+        
+        <div class="stats">
+            <h3>Your Catches:</h3>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-label">🌈 Rainbow:</span>
+                    <span id="rainbowCount">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">🥇 Gold:</span>
+                    <span id="goldCount">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">🥈 Silver:</span>
+                    <span id="silverCount">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">🥉 Bronze:</span>
+                    <span id="bronzeCount">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="shop" id="shop" aria-hidden="true">
+            <h3>Shop</h3>
+            <p class="shop-subtitle" id="shopSubtitle">Unlocks at Level 3</p>
+            <div class="shop-items">
+                <div class="shop-card" id="space-missions-card">
+                    <div class="shop-title">Space Missions</div>
+                    <div class="shop-desc">Take Zeke to outer space</div>
+                    <button class="buy-button" id="enterSpaceBtn">Enter Space</button>
+                </div>
+                <div class="shop-card" id="item-small">
+                    <div class="shop-title">Small XP Wob</div>
+                    <div class="shop-desc">Gain 100 XP</div>
+                    <div class="shop-cost">
+                        <span class="cost-badge gold">🥇 x5</span>
+                    </div>
+                    <button class="buy-button" id="buySmall" disabled>Buy</button>
+                </div>
+                <div class="shop-card" id="item-small-bronze">
+                    <div class="shop-title">Small XP Wob</div>
+                    <div class="shop-desc">Gain 100 XP</div>
+                    <div class="shop-cost">
+                        <span class="cost-badge bronze">🥉 x100</span>
+                    </div>
+                    <button class="buy-button" id="buySmallBronze" disabled>Buy</button>
+                </div>
+                <div class="shop-card" id="item-small-silver">
+                    <div class="shop-title">Small XP Wob</div>
+                    <div class="shop-desc">Gain 100 XP</div>
+                    <div class="shop-cost">
+                        <span class="cost-badge silver">🥈 x50</span>
+                    </div>
+                    <button class="buy-button" id="buySmallSilver" disabled>Buy</button>
+                </div>
+                <div class="shop-card" id="item-medium">
+                    <div class="shop-title">Medium XP Wob</div>
+                    <div class="shop-desc">Gain 250 XP</div>
+                    <div class="shop-cost">
+                        <span class="cost-badge gold">🥇 x20</span>
+                    </div>
+                    <button class="buy-button" id="buyMedium" disabled>Buy</button>
+                </div>
+                <div class="shop-card" id="item-huge">
+                    <div class="shop-title">Huge XP Wob</div>
+                    <div class="shop-desc">Gain 500 XP</div>
+                    <div class="shop-cost">
+                        <span class="cost-badge rainbow">🌈 x5</span>
+                    </div>
+                    <button class="buy-button" id="buyHuge" disabled>Buy</button>
+                </div>
+                <div class="shop-card" id="item-mega">
+                    <div class="shop-title">Mega XP Wob</div>
+                    <div class="shop-desc">Gain 750 XP</div>
+                    <div class="shop-cost">
+                        <span class="cost-badge ultima">🎯 x3</span>
+                    </div>
+                    <button class="buy-button" id="buyMega" disabled>Buy</button>
+                </div>
+                <div class="shop-card" id="item-ultra">
+                    <div class="shop-title">Ultra XP Wob</div>
+                    <div class="shop-desc">Gain 1000 XP</div>
+                    <div class="shop-cost">
+                        <span class="cost-badge core">🔸 x5</span>
+                    </div>
+                    <button class="buy-button" id="buyUltra" disabled>Buy</button>
+                </div>
+                <div class="shop-card" id="item-d100">
+                    <div class="shop-title">D100 Die</div>
+                    <div class="shop-desc">Unlocks 100-sided rolls</div>
+                    <div class="shop-cost">
+                        <span class="cost-badge rainbow">🌈 x15</span>
+                        <span class="cost-badge wob-juice">🧪 x20</span>
+                    </div>
+                    <button class="buy-button" id="buyD100" disabled>Buy</button>
+                </div>
+                <div class="shop-card" id="item-pet-rocketCat">
+                    <div class="shop-title">Rocket Cat</div>
+                    <div class="shop-desc">Lucky scout • bronze → silver bump</div>
+                    <div class="shop-cost">
+                        <span class="cost-badge gold">🥇 x10</span>
+                        <span class="cost-badge wob-juice">🧪 x2</span>
+                    </div>
+                    <button class="buy-button" id="buyRocketCat" disabled>Adopt</button>
+                </div>
+                <div class="shop-card" id="item-pet-forgeMole">
+                    <div class="shop-title">Forge Mole</div>
+                    <div class="shop-desc">Smelter buddy • silver refunds</div>
+                    <div class="shop-cost">
+                        <span class="cost-badge silver">🥈 x25</span>
+                        <span class="cost-badge core">🔸 x1</span>
+                    </div>
+                    <button class="buy-button" id="buyForgeMole" disabled>Adopt</button>
+                </div>
+                <div class="shop-card" id="item-pet-courierOwl">
+                    <div class="shop-title">Courier Owl</div>
+                    <div class="shop-desc">Daily messenger • bonus roll</div>
+                    <div class="shop-cost">
+                        <span class="cost-badge silver">🥈 x40</span>
+                        <span class="cost-badge gold">🥇 x5</span>
+                    </div>
+                    <button class="buy-button" id="buyCourierOwl" disabled>Adopt</button>
+                </div>
+                <div class="shop-card" id="item-pet-bubbleAxolotl">
+                    <div class="shop-title">Bubble Axolotl</div>
+                    <div class="shop-desc">XP bubbler • wob double chance</div>
+                    <div class="shop-cost">
+                        <span class="cost-badge wob-juice">🧪 x6</span>
+                        <span class="cost-badge bronze">🥉 x200</span>
+                    </div>
+                    <button class="buy-button" id="buyBubbleAxolotl" disabled>Adopt</button>
+                </div>
+                <div class="shop-card" id="item-pet-meteorGecko">
+                    <div class="shop-title">Meteor Gecko</div>
+                    <div class="shop-desc">Space spotter • free ammo</div>
+                    <div class="shop-cost">
+                        <span class="cost-badge rainbow">🌈 x6</span>
+                        <span class="cost-badge wob-juice">🧪 x4</span>
+                    </div>
+                    <button class="buy-button" id="buyMeteorGecko" disabled>Adopt</button>
+                </div>
+                <div class="shop-card" id="item-pet-archivistRaccoon">
+                    <div class="shop-title">Archivist Raccoon</div>
+                    <div class="shop-desc">Log keeper • first log bonus</div>
+                    <div class="shop-cost">
+                        <span class="cost-badge gold">🥇 x12</span>
+                        <span class="cost-badge silver">🥈 x30</span>
+                    </div>
+                    <button class="buy-button" id="buyArchivistRaccoon" disabled>Adopt</button>
+                </div>
+                <div class="shop-card" id="item-pet-thunderRabbit">
+                    <div class="shop-title">Thunder Rabbit</div>
+                    <div class="shop-desc">Crit sprinter • early roll boost</div>
+                    <div class="shop-cost">
+                        <span class="cost-badge bronze">🥉 x150</span>
+                        <span class="cost-badge gold">🥇 x8</span>
+                    </div>
+                    <button class="buy-button" id="buyThunderRabbit" disabled>Adopt</button>
+                </div>
+                <div class="shop-card" id="item-pet-holoCrow">
+                    <div class="shop-title">Holo Crow</div>
+                    <div class="shop-desc">Copycat • duplicate best catch</div>
+                    <div class="shop-cost">
+                        <span class="cost-badge rainbow">🌈 x2</span>
+                        <span class="cost-badge gold">🥇 x15</span>
+                    </div>
+                    <button class="buy-button" id="buyHoloCrow" disabled>Adopt</button>
+                </div>
+                <div class="shop-card" id="item-pet-coop">
+                    <div class="shop-title">Pet Coop</div>
+                    <div class="shop-desc">Upgrade all pets by +1 level</div>
+                    <div class="shop-cost">
+                        <span class="cost-badge gold">🥇 x20</span>
+                        <span class="cost-badge wob-juice">🧪 x5</span>
+                    </div>
+                    <button class="buy-button" id="buyPetCoop" disabled>Build</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="inventory" id="inventory">
+            <h3>Inventory</h3>
+            <p class="inventory-subtitle">Use items to gain XP</p>
+            <div class="inventory-items">
+                <div class="inv-card">
+                    <div class="inv-title">Small XP Wob</div>
+                    <div class="inv-count">Owned: <span id="invSmall">0</span></div>
+                    <button class="use-button" id="useSmall" disabled>Use (+100 XP)</button>
+                </div>
+                <div class="inv-card">
+                    <div class="inv-title">Medium XP Wob</div>
+                    <div class="inv-count">Owned: <span id="invMedium">0</span></div>
+                    <button class="use-button" id="useMedium" disabled>Use (+250 XP)</button>
+                </div>
+                <div class="inv-card">
+                    <div class="inv-title">Huge XP Wob</div>
+                    <div class="inv-count">Owned: <span id="invHuge">0</span></div>
+                    <button class="use-button" id="useHuge" disabled>Use (+500 XP)</button>
+                </div>
+                <div class="inv-card">
+                    <div class="inv-title">Mega XP Wob</div>
+                    <div class="inv-count">Owned: <span id="invMega">0</span></div>
+                    <button class="use-button" id="useMega" disabled>Use (+750 XP)</button>
+                </div>
+                <div class="inv-card">
+                    <div class="inv-title">Ultra XP Wob</div>
+                    <div class="inv-count">Owned: <span id="invUltra">0</span></div>
+                    <button class="use-button" id="useUltra" disabled>Use (+1000 XP)</button>
+                </div>
+            </div>
+            <div class="inventory-actions">
+                <button class="use-button use-all" id="useAllWobs" disabled>Use All XP Wobs</button>
+            </div>
+        </div>
+
+        <div class="smelter" id="smelter" aria-hidden="true">
+            <h3>Smelter</h3>
+            <p class="smelter-subtitle" id="smelterSubtitle">Unlocks at Level 20</p>
+            <div class="smelter-actions">
+                <button class="smelt-button" id="smeltBronzeToSilver" disabled>Smelt 5 Bronze → 1 Silver</button>
+                <button class="smelt-button" id="smeltSilverToGold" disabled>Smelt 5 Silver → 1 Gold</button>
+                <button class="smelt-button" id="smeltGoldToRainbow" disabled>Smelt 10 Gold → 1 Rainbow</button>
+                <button class="smelt-button" id="smeltRainbowToUltima" disabled>Smelt 10 Rainbow → 1 Ultima</button>
+                <button class="smelt-button" id="smeltPureToCore" disabled>Smelt 1 Pure Wob Juice → 1 Wob Core</button>
+                <button class="smelt-button" id="smeltBronzeOre" disabled>Smelt 1 Bronze Ore → 1 Bronze Frisbee</button>
+                <button class="smelt-button" id="smeltSilverOre" disabled>Smelt 1 Silver Ore → 1 Silver Frisbee</button>
+                <button class="smelt-button" id="smeltGoldOre" disabled>Smelt 1 Gold Ore → 1 Gold Frisbee</button>
+            </div>
+        </div>
+
+        <div class="upgrade-card" id="diceRollsUpgrade">
+            <h3>Dice Rolls Upgrade</h3>
+            <p class="upgrade-subtitle">Increase your daily dice roll limit</p>
+            <div class="upgrade-info">
+                <div class="upgrade-level">Current Bonus: +<span id="rollsUpgradeLevel">0</span> rolls/day</div>
+                <div class="upgrade-cost">Cost: 1 🧪 Wob Juice</div>
+            </div>
+            <button class="upgrade-button" id="upgradeRollsBtn" disabled>Upgrade +1 Roll/Day</button>
+        </div>
+
+        <div class="storage" id="storage">
+            <h3>Storage</h3>
+            <p class="storage-subtitle">Store your rare Ultima Frisbees</p>
+            <div class="storage-content">
+
+                <div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; justify-content: center; margin-bottom: 30px;">
+                    <div class="stats">
+                        <h3>Your Catches:</h3>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <span class="stat-label">🌈 Rainbow:</span>
+                                <span id="rainbowCount">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">🥇 Gold:</span>
+                                <span id="goldCount">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">🥈 Silver:</span>
+                                <span id="silverCount">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">🥉 Bronze:</span>
+                                <span id="bronzeCount">0</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="converter" style="min-width:220px;text-align:center;">
+                        <h3>Frisbee Converter</h3>
+                        <button id="convertSilverBtn">Convert 1 Silver → 5 Bronze</button><br><br>
+                        <button id="convertGoldBtn">Convert 1 Gold → 5 Silver</button><br><br>
+                        <button id="convertRainbowBtn">Convert 1 Rainbow → 5 Gold</button>
+                    </div>
+                </div>
+        </div>
+
+        <div class="missions" id="missions" aria-hidden="true">
+            <h3>Daily Missions</h3>
+            <p class="missions-subtitle" id="missionsSubtitle">Unlocks at Level 30</p>
+            <div class="mission-cards">
+                <div class="mission-card easy">
+                    <div class="mission-header">
+                        <div class="mission-title">🥉 Easy Mission</div>
+                        <div class="mission-reward">50 XP</div>
+                    </div>
+                    <div class="mission-desc">Catch 5 Bronze in a row</div>
+                    <div class="mission-progress" id="easyMissionProgress">0/5</div>
+                    <button class="mission-claim-btn" id="easyMissionClaim" disabled>In Progress</button>
+                </div>
+                <div class="mission-card medium">
+                    <div class="mission-header">
+                        <div class="mission-title">🥈 Medium Mission</div>
+                        <div class="mission-reward">100 XP</div>
+                    </div>
+                    <div class="mission-desc">Catch 8 Silvers in a row</div>
+                    <div class="mission-progress" id="mediumMissionProgress">0/8</div>
+                    <button class="mission-claim-btn" id="mediumMissionClaim" disabled>In Progress</button>
+                </div>
+                <div class="mission-card hard">
+                    <div class="mission-header">
+                        <div class="mission-title">🥇 Hard Mission</div>
+                        <div class="mission-reward">200 XP</div>
+                    </div>
+                    <div class="mission-desc">Catch 2 Golds in a row OR 1 Rainbow</div>
+                    <div class="mission-progress" id="hardMissionProgress">0/2</div>
+                    <button class="mission-claim-btn" id="hardMissionClaim" disabled>In Progress</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="achievements" id="achievements" aria-hidden="false">
+            <h3>Achievements</h3>
+            <p class="missions-subtitle" id="achievementsSubtitle">Complete hard random achievements for XP rewards</p>
+            <div class="mission-cards achievements-cards">
+                <div class="mission-card hard">
+                    <div class="mission-header">
+                        <div class="mission-title" id="ach1Title">Achievement 1</div>
+                        <div class="mission-reward" id="ach1Reward">50 XP</div>
+                    </div>
+                    <div class="mission-desc" id="ach1Desc">Hard daily achievement</div>
+                    <div class="mission-progress" id="ach1Progress">0/0</div>
+                    <button class="mission-claim-btn" id="ach1Claim" disabled>In Progress</button>
+                </div>
+                <div class="mission-card hard">
+                    <div class="mission-header">
+                        <div class="mission-title" id="ach2Title">Achievement 2</div>
+                        <div class="mission-reward" id="ach2Reward">50 XP</div>
+                    </div>
+                    <div class="mission-desc" id="ach2Desc">Hard daily achievement</div>
+                    <div class="mission-progress" id="ach2Progress">0/0</div>
+                    <button class="mission-claim-btn" id="ach2Claim" disabled>In Progress</button>
+                </div>
+                <div class="mission-card hard">
+                    <div class="mission-header">
+                        <div class="mission-title" id="ach3Title">Achievement 3</div>
+                        <div class="mission-reward" id="ach3Reward">50 XP</div>
+                    </div>
+                    <div class="mission-desc" id="ach3Desc">Hard daily achievement</div>
+                    <div class="mission-progress" id="ach3Progress">0/0</div>
+                    <button class="mission-claim-btn" id="ach3Claim" disabled>In Progress</button>
+                </div>
+                <div class="mission-card hard">
+                    <div class="mission-header">
+                        <div class="mission-title" id="ach4Title">Achievement 4</div>
+                        <div class="mission-reward" id="ach4Reward">50 XP</div>
+                    </div>
+                    <div class="mission-desc" id="ach4Desc">Hard daily achievement</div>
+                    <div class="mission-progress" id="ach4Progress">0/0</div>
+                    <button class="mission-claim-btn" id="ach4Claim" disabled>In Progress</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="event-log" id="eventLogPanel">
+            <h3>Event Log</h3>
+            <p class="missions-subtitle">Recent catches, smelts, and purchases</p>
+            <div class="log-list" id="eventLog"></div>
+        </div>
+
+        <div class="lab" id="wobLab" aria-hidden="true">
+            <h3>Wob Lab</h3>
+            <p class="lab-subtitle" id="labSubtitle">Unlocks at Level 30</p>
+            <div class="lab-resources">
+                <div class="lab-res-card">
+                    <div class="lab-res-title">Wob Juice</div>
+                    <div class="lab-res-count">Owned: <span id="wobJuiceCount">0</span></div>
+                </div>
+                <div class="lab-res-card">
+                    <div class="lab-res-title">Pure Wob Juice</div>
+                    <div class="lab-res-count">Owned: <span id="pureWobJuiceCount">0</span></div>
+                </div>
+                <div class="lab-res-card">
+                    <div class="lab-res-title">Wob Core</div>
+                    <div class="lab-res-count">Owned: <span id="wobCoreCount">0</span></div>
+                </div>
+                <div class="lab-res-card">
+                    <div class="lab-res-title">Bronze Ore</div>
+                    <div class="lab-res-count">Owned: <span id="bronzeOreCount">0</span></div>
+                </div>
+                <div class="lab-res-card">
+                    <div class="lab-res-title">Silver Ore</div>
+                    <div class="lab-res-count">Owned: <span id="silverOreCount">0</span></div>
+                </div>
+                <div class="lab-res-card">
+                    <div class="lab-res-title">Gold Ore</div>
+                    <div class="lab-res-count">Owned: <span id="goldOreCount">0</span></div>
+                </div>
+            </div>
+            <div class="lab-actions">
+                <button class="lab-button" id="makeWobJuice" disabled>Convert 🥇 → Wob Juice (x1)</button>
+                <button class="lab-button" id="refineWobJuice" disabled>Convert 20 Wob Juice → 1 Pure</button>
+                <button class="lab-button" id="exchangePureForMedium" disabled>Exchange 1 Pure → Medium XP Wob</button>
+            </div>
+        </div>
+    </div>
+    
+    <button id="debugButton" class="debug-button">Debug New Day</button>
+    <button id="prestigeButton" class="prestige-button" aria-hidden="false" disabled>Prestige (+5 Wob Cores)</button>
+    
+    <div class="dog-companion" id="dogPanel">
+        <div class="dog-display" id="dogDisplay">🐕</div>
+        <div class="dog-info">
+            <div class="dog-level">Level <span id="dogLevel">1</span></div>
+            <div class="dog-breed" id="dogBreed">Golden Retriever Puppy</div>
+            <div class="dog-cost">Cost: <span id="dogCost">1</span> 🧪</div>
+            <div class="dog-meat">Meat: <span id="dogMeat">0</span> 🥩</div>
+        </div>
+        <button id="levelUpDogBtn" class="level-up-dog-btn">Level Up</button>
+        <button id="petDogBtn" class="level-up-dog-btn" aria-hidden="false" disabled>Pet the Dog (Cost: 1 🧪)</button>
+        <button id="feedDogMeatBtn" class="level-up-dog-btn">Feed Meat (+50 XP)</button>
+        <button id="feedAllDogMeatBtn" class="level-up-dog-btn">Feed All Meat</button>
+    </div>
+
+    <div class="pet-zone-overlay hidden" id="petZoneOverlay">
+        <div class="pet-zone-top">
+            <button class="space-exit" id="exitPetZoneBtn">Exit Pet Zone</button>
+            <div class="pet-zone-status">Press F to feed meat • Meat: <span id="petZoneMeat">0</span></div>
+            <button class="roll-button" id="feedPetZoneBtn">Feed Meat (+1 Level)</button>
+        </div>
+        <div class="pet-zone-field" id="petZoneField"></div>
+    </div>
+
+    <!-- Secondary Dog Companion Panel -->
+    <div class="dog-companion" id="dogPanel2">
+        <div class="dog-display" id="dogDisplay2">🐕</div>
+        <div class="dog-info">
+            <div class="dog-level">Level <span id="dogLevel2">1</span></div>
+            <div class="dog-breed" id="dogBreed2">Golden Retriever Puppy</div>
+            <div class="dog-cost">Cost: <span id="dogCost2">1</span> 🧪</div>
+            <div class="dog-meat">Meat: <span id="dogMeat2">0</span> 🥩</div>
+        </div>
+        <button id="levelUpDogBtn2" class="level-up-dog-btn">Level Up</button>
+        <button id="petDogBtn2" class="level-up-dog-btn" aria-hidden="false" disabled>Pet the Dog (Cost: 1 🧪)</button>
+        <button id="feedDogMeatBtn2" class="level-up-dog-btn">Feed Meat (+50 XP)</button>
+        <button id="feedAllDogMeatBtn2" class="level-up-dog-btn">Feed All Meat</button>
+    </div>
+
+    <div class="space-overlay hidden" id="spaceOverlay">
+        <div class="space-top-bar">
+            <button class="space-exit" id="exitSpaceBtn">Exit Space Missions</button>
+            <div class="space-timer" id="spaceTimer">Ships arrive in 10:00</div>
+            <div class="space-timer asteroid" id="spaceAsteroidTimer">Asteroids in 01:00</div>
+        </div>
+        <div class="space-content">
+            <div class="space-left">
+                <div class="space-card">
+                    <div class="space-card-title">Space Achievements</div>
+                    <ul class="space-list" id="spaceAchievementsList">
+                        <li>Take down enemy ships</li>
+                        <li>Destroy asteroids</li>
+                    </ul>
+                </div>
+                <div class="space-card">
+                    <div class="space-card-title">Space Missions</div>
+                    <div class="space-mission" id="spaceMissionText">Prepare for launch...</div>
+                    <div class="space-mission-reward" id="spaceMissionReward">Reward: 100 XP + 1 🌈 (complete mission)</div>
+                </div>
+            </div>
+            <div class="space-center" id="spaceBattlefield">
+                <div class="space-asteroid-overlay" id="spaceAsteroidOverlay"></div>
+                <div class="space-ship-status" id="spaceShipsStatus">No enemy ships yet.</div>
+            </div>
+            <div class="space-right">
+                <div class="space-card space-shop">
+                    <div class="space-card-title space-shop-header"><span>Space Shop</span><span class="space-balance">🌈 <span id="spaceRainbowCount">0</span></span></div>
+                    <button class="space-shop-btn" id="buySpaceBullets">Buy 50 Bullets (1 🌈)</button>
+                    <button class="space-shop-btn" id="buySpaceMissiles">Buy 15 Missiles (1 🌈)</button>
+                </div>
+                <div class="space-card space-ammo">
+                    <div class="space-card-title">Ammo</div>
+                    <div>Missiles: <span id="spaceMissiles">15</span></div>
+                    <div>Bullets: <span id="spaceBullets">100</span></div>
+                    <div>Bombs: <span id="spaceBombs">3</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="space-bottom">
+            <div class="space-controls-left">
+                <div class="space-card space-mini-shop">
+                    <div class="space-card-title">Space Shop</div>
+                    <button class="space-shop-btn" id="buySpaceBulletsBottom">Buy 50 Bullets (1 🌈)</button>
+                    <button class="space-shop-btn" id="buySpaceMissilesBottom">Buy 15 Missiles (1 🌈)</button>
+                    <button class="space-shop-btn" id="buySpaceBombsBottom">Buy 3 Bombs (5 🌈)</button>
+                </div>
+                <div class="space-card space-navigation" id="spaceNavPanel" style="display:none;">
+                    <div class="space-card-title">Star Cluster: <span id="currentClusterName">--</span></div>
+                    <div id="planetsList" style="margin-top:10px;"></div>
+                    <button class="space-shop-btn" id="hyperdriveBtn" style="margin-top:10px;">Hyperdrive Jump (10 🥇)</button>
+                    <button class="space-shop-btn" id="launchBtn" style="margin-top:5px;display:none;">Launch from Planet</button>
+                </div>
+            </div>
+            <div class="space-controls-right">
+                <button class="space-fire-btn missile" id="fireMissileBtn">Shoot Missiles</button>
+                <button class="space-fire-btn bullet" id="fireBulletBtn">Shoot Bullets</button>
+                <button class="space-fire-btn rail" id="fireRailshotBtn">Fire Railshot</button>
+                <button class="space-fire-btn bomb" id="fireBombBtn">Fire Bomb 💣</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
